@@ -32,3 +32,13 @@ export AWS_REGION=...
 export AWS_ACCESS_KEY_ID=...
 export AWS_SECRET_ACCESS_KEY=...
 ```
+
+## Step 3: Run Reflow Configuration
+Once the environment variables are set (you may need to restart your Linux environment for your `.bashrc` to reload), you can set up Reflow's EC2 cluster manager as follows:
+
+```bash
+mkdir -p ~/.reflow
+reflow setup-ec2
+```
+
+This will create two files in the `~/.reflow` directory: `config.yaml` and `reflow.pem`.
