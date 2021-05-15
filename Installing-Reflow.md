@@ -1,4 +1,3 @@
-# Installing Reflow
 ViReflow simply produces [Reflow](https://github.com/grailbio/reflow) run files, but to actually *execute* those run files. Here, we provide some guidance regarding installing Reflow. These instructions assume you are using a Linux environment, and if you are using Windows, we highly recommend using the [Windows Subsystem for Linux (WSL)](https://ubuntu.com/wsl).
 
 ## Step 1: Install Reflow Binary
