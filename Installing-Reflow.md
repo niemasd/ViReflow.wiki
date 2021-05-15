@@ -9,3 +9,18 @@ wget https://github.com/grailbio/reflow/releases/download/reflow1.6.0/reflow1.6.
 sudo mv reflow1.6.0.linux.amd64 /usr/local/bin/reflow
 sudo chmod a+x /usr/local/bin/reflow
 ```
+
+## Step 2: Set AWS Credentials in Environment
+Reflow requires access to your AWS credentials from within your environment via the following environment variables:
+* `AWS_ACCESS_KEY_ID`
+* `AWS_SECRET_ACCESS_KEY`
+* `AWS_REGION`
+
+You can find these variables from the AWS Console (instructions adapted from [here](https://stackoverflow.com/a/37947853)):
+1. Open the **AWS Console**: https://console.aws.amazon.com/
+2. Click on your username near the top right and select **My Security Credentials**
+3. Click on **Users** in the sidebar
+4. Click on your username
+5. Click on the **Security Credentials** tab
+6. Click **Create Access Key**
+7. Click **Show User Security Credentials**
