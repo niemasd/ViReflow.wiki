@@ -47,6 +47,6 @@ This will create two files in the `~/.reflow` directory: `config.yaml` and `refl
 Reflow also does some fancy stuff regarding caching (see the [Reflow GitHub repository](https://github.com/grailbio/reflow) for more information). To set that up, you need to do the following:
 
 ```bash
-reflow setup-s3-repository reflow-quickstart-cache
-reflow setup-dynamodb-assoc reflow-quickstart
+reflow setup-s3-repository YOURNAME-quickstart-cache
+reflow setup-dynamodb-assoc YOURNAME-quickstart
 ```
