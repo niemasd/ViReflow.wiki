@@ -16,7 +16,7 @@ Reflow requires access to your AWS credentials from within your environment via 
 * `AWS_SECRET_ACCESS_KEY`
 * `AWS_REGION`
 
-You can find these variables from the AWS Console (instructions adapted from [here](https://stackoverflow.com/a/37947853)):
+You can create/view these values from the AWS Console (instructions adapted from [here](https://stackoverflow.com/a/37947853)):
 1. Open the **AWS Console**: https://console.aws.amazon.com/
 2. Click on your username near the top right and select **My Security Credentials**
 3. Click on **Users** in the sidebar
@@ -24,3 +24,11 @@ You can find these variables from the AWS Console (instructions adapted from [he
 5. Click on the **Security Credentials** tab
 6. Click **Create Access Key**
 7. Click **Show User Security Credentials**
+
+Set those environment variables in your Linux environment, e.g. by adding the following to your `.bashrc` (replace `...` with your values):
+
+```bash
+export AWS_REGION=...
+export AWS_ACCESS_KEY_ID=...
+export AWS_SECRET_ACCESS_KEY=...
+```
