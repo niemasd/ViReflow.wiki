@@ -56,7 +56,7 @@ After completing Steps 1-4 above, you should be able to use Reflow. However, dep
 ### Disallow Using Specific Instance Types
 AWS places vCPU quotas on accounts by default, and one marketing hurdle is that it may be easier to increase your vCPU quota for certain instance types than for others. For example, you may want to only allow Reflow to spin up "standard" AWS EC2 instance types (A, C, D, H, I, M, R, T, and Z). To change which instance types Reflow can spin up, you can edit the `~/.reflow/config.yaml` file. Specifically, under the `ec2cluster:` key, under the `instancetypes:` subkey, you should see a long list of instance types:
 
-```
+```yaml
 ec2cluster:
   ...
   instancetypes:
@@ -67,7 +67,7 @@ ec2cluster:
 
 To disallow Reflow from spinning up specific instance types, simply delete the corresponding lines in this `instancetypes:` list. For example, I can delete `c5d.xlarge` if I don't want Reflow to spin up any instances of that type:
 
-```
+```yaml
 ec2cluster:
   ...
   instancetypes:
@@ -77,11 +77,24 @@ ec2cluster:
 
 Alternatively, if you fear you'll forget how to revert to the original list if you ever need to in the future, you can simply comment-out those specific instance types using the `#` symbol:
 
-```
+```yaml
 ec2cluster:
   ...
   instancetypes:
   #- c5d.xlarge
+  - m5dn.xlarge
+  ...
+```
+
+### Enabling Spot Instances
+By default, Reflow doesn't utilize [Spot Instances](https://aws.amazon.com/ec2/spot), which can be *much* cheaper than [On-Demand Instances](https://aws.amazon.com/ec2/pricing/on-demand/). To learn more about the trade-offs between Spot vs. On-Demand, refer to the AWS EC2 documentation, and/or contact their marketing team. If you decide you want to enable Reflow to utilize Spot instances, you can simply modify the `~/.reflow/config.yaml` file by adding a new `spot: true` entry under the `ec2cluster:` key, as follows:
+
+```yaml
+ec2cluster:
+  spot: true # added this to enable Spot Instances
+  ...
+  instancetypes:
+  - c5d.xlarge
   - m5dn.xlarge
   ...
 ```
