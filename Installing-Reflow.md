@@ -42,10 +42,46 @@ reflow setup-ec2
 
 This will create two files in the `~/.reflow` directory: `config.yaml` and `reflow.pem`.
 
-## Set Up Reflow S3-based Cache
+## Step 4: Set Up Reflow S3-based Cache
 Reflow also does some fancy stuff regarding caching (see the [Reflow GitHub repository](https://github.com/grailbio/reflow) for more information). To set that up, you need to do the following:
 
 ```bash
 reflow setup-s3-repository YOURNAME-quickstart-cache
 reflow setup-dynamodb-assoc YOURNAME-quickstart
+```
+
+## Optional Tips
+After completing Steps 1-4 above, you should be able to use Reflow. However, depending on your AWS resources, some of the following tips may be helpful.
+
+### Disallow Using Specific Instance Types
+AWS places vCPU quotas on accounts by default, and one marketing hurdle is that it may be easier to increase your vCPU quota for certain instance types than for others. For example, you may want to only allow Reflow to spin up "standard" AWS EC2 instance types (A, C, D, H, I, M, R, T, and Z). To change which instance types Reflow can spin up, you can edit the `~/.reflow/config.yaml` file. Specifically, under the `ec2cluster:` key, under the `instancetypes:` subkey, you should see a long list of instance types:
+
+```
+ec2cluster:
+  ...
+  instancetypes:
+  - c5d.xlarge
+  - m5dn.xlarge
+  ...
+```
+
+To disallow Reflow from spinning up specific instance types, simply delete the corresponding lines in this `instancetypes:` list. For example, I can delete `c5d.xlarge` if I don't want Reflow to spin up any instances of that type:
+
+```
+ec2cluster:
+  ...
+  instancetypes:
+  - m5dn.xlarge
+  ...
+```
+
+Alternatively, if you fear you'll forget how to revert to the original list if you ever need to in the future, you can simply comment-out those specific instance types using the `#` symbol:
+
+```
+ec2cluster:
+  ...
+  instancetypes:
+  #- c5d.xlarge
+  - m5dn.xlarge
+  ...
 ```
