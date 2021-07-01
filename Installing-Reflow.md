@@ -98,3 +98,13 @@ ec2cluster:
   - m5dn.xlarge
   ...
 ```
+
+### Increasing Max Instances
+By default, Reflow will only spin up a maximum of 10 instances. To change this, you can simply modify the `~/.reflow/config.yaml` file by changing the value of the `maxinstances:` key, as follows:
+
+```yaml
+ec2cluster:
+  ...
+  maxinstances: 9999
+  ...
+```
