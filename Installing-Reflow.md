@@ -129,3 +129,19 @@ ec2cluster:
   ami: ami-083c654d2f0469f9e
   ...
 ```
+
+### Limitations on AWS Account
+If you are trying to use ViReflow to analyze massive numbers of samples, Reflow may run into issues spinning up sufficient AWS computational resources to handle your analysis completely in parallel. Specifically, when you execute `reflow run my_samples.rf` where `my_samples.rf` has a very large number of samples (e.g. thousands+), Reflow may report an error message similar to the following:
+
+```
+reflow: ec2cluster: error while launching EC2 instance: SomeErrorType: You have exceeded ____...
+```
+
+Fortunately, these limitations are purely related to AWS marketing and are not inherent computational issues, and as such, they can be remedied by communicating with AWS support. Specifically, AWS accounts have "AWS service quotas" (previously referred to as "limits"), which begin with some default values that you can request to be increased. You can find more information about such requests here:
+
+https://docs.aws.amazon.com/general/latest/gr/aws_service_limits.html
+
+We have encountered the following two limits when attempting to benchmark ultra-large datasets (e.g. 1K or 10K samples):
+
+* **`VcpuLimitExceeded`:** We needed to request an increase in our vCPU limit. See [this page](https://aws.amazon.com/premiumsupport/knowledge-center/ec2-on-demand-instance-vcpu-increase/) and [this page](https://docs.aws.amazon.com/servicequotas/latest/userguide/request-quota-increase.html) for more information
+* **`VolumeLimitExceeded`:** We needed to request an increase in our volume storage limit. See [this page](https://docs.aws.amazon.com/servicequotas/latest/userguide/request-quota-increase.html) for more information
