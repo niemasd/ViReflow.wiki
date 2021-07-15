@@ -24,6 +24,10 @@ You can create/view these values from the AWS Console (instructions adapted from
 6. Click **Create Access Key**
 7. Click **Show User Security Credentials**
 
+Note that the above instructions might not apply to every AWS account: there may be multiple ways to find/configure the `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` depending on how your account is set up. The following AWS documentation may be helpful:
+
+https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-envvars.html
+
 Set those environment variables in your Linux environment, e.g. by adding the following to your `.bashrc` (replace `...` with your values):
 
 ```bash
