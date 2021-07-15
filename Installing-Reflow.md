@@ -130,7 +130,7 @@ ec2cluster:
   ...
 ```
 
-### Limitations on AWS Account
+### Requesting AWS Service Quota Increases
 If you are trying to use ViReflow to analyze massive numbers of samples, Reflow may run into issues spinning up sufficient AWS computational resources to handle your analysis completely in parallel. Specifically, when you execute `reflow run my_samples.rf` where `my_samples.rf` has a very large number of samples (e.g. thousands+), Reflow may report an error message similar to the following:
 
 ```
