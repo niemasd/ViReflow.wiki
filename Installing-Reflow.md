@@ -28,7 +28,7 @@ Note that the above instructions might not apply to every AWS account: there may
 
 https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-envvars.html
 
-Set those environment variables in your Linux environment, e.g. by adding the following to your `.bashrc` (replace `...` with your values):
+Once you have found the appropriate values for your account's AWS credentials, set those environment variables in your Linux environment, e.g. by adding the following to your `.bashrc` (replace `...` with your values):
 
 ```bash
 export AWS_REGION=...
