@@ -9,6 +9,8 @@ sudo mv reflow1.6.0.linux.amd64 /usr/local/bin/reflow
 sudo chmod a+x /usr/local/bin/reflow
 ```
 
+We have only tested ViReflow on Reflow v1.6.0, so we personally recommend using that version.
+
 ## Step 2: Set AWS Credentials in Environment
 Reflow requires access to your AWS credentials from within your environment via the following environment variables:
 * `AWS_ACCESS_KEY_ID`
