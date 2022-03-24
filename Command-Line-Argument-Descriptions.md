@@ -1,4 +1,4 @@
-# Required Arguments
+# Important Run Arguments
 ## Run ID
 Using the `-id/--run_id` argument, the user must specify a unique identifier for this run of the workflow. The run ID must only contain symbols from the alphabet `A-Z`, `a-z`, `0-9`, `.`, `-`, and `_`.
 
@@ -14,8 +14,10 @@ Using the `-rg/--reference_gff` argument, the user must specify the viral genome
 ## Primer Coordinates (BED)
 Using the `-p/--primer_bed` argument, the user must specify the primer coordinates file (BED format) to use in this analysis. The user must specify an `s3`/`http`/`https`/`ftp` path (e.g. `s3://my_s3_bucket/reference.bed`).
 
-# Optional Arguments
-## Update ViReflow
+## Output Reflow Run File (RF)
+Using the `-o/--output` argument, the user can optionally specify the local file path to which ViReflow should write the output ReFlow workflow file for this analysis. If an output file path is not provided (i.e., the `-o/--output` argument is not used), ViReflow will print the contents of the output ReFlow workflow file to standard output.
+
+# Update ViReflow
 Using the `-u/--update` argument, the user can update ViReflow to the newest release version. If the user chooses to do this, the user does not need to provide any of the other arguments, e.g. the following:
 
 ```bash
@@ -27,6 +29,3 @@ If the user has installed ViReflow globally by placing `ViReflow.py` in a global
 ```bash
 sudo ViReflow.py -u
 ```
-
-## Output Reflow Run File (RF)
-Using the `-o/--output` argument, the user can optionally specify the local file path to which ViReflow should write the output ReFlow workflow file for this analysis. If an output file path is not provided (i.e., the `-o/--output` argument is not used), ViReflow will print the contents of the output ReFlow workflow file to standard output.
