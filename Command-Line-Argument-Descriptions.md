@@ -23,9 +23,10 @@ Using the `-o/--output` argument, the user can optionally specify the local file
 All of the following arguments are important for any ViReflow run, but default values are used automatically unless specified by the user.
 
 ## Number of Threads
-Using the `-t/--threads` argument, the user can optionally specify the maximum number of threads to be used by any tool in the run. Because some tools only support single-threaded execution, and because ViReflow can execute thousands of runs simultaneously, we generally recommend using the default value of 1 thread (per sample), and instead use ViReflow to parallelize *across* samples (e.g. thousands of samples running simultaneously, each with 1 thread).
+Using the `-t/--threads` argument, the user can optionally specify the maximum number of threads to be used by any tool in the run. Because some tools only support single-threaded execution, and because ViReflow can execute thousands of runs simultaneously, we recommend using the default value of 1 thread (per sample), and instead use ViReflow to parallelize *across* samples (e.g. thousands of samples running simultaneously, each with 1 thread).
 
-## TODO
+## Compression Level
+Using the `-cl/--compression_level` argument, the user can optionally specify the compression level of the `gzip` command that will compress the output archive: as you increase from 1 to 9, compression gets better (i.e., compressed file size decreases), but runtime increases. Because this final compression step is quite fast in comparison to the rest of the pipeline, we generally recommend using the default value of 9 to get the best output compression without a noticeable increase in runtime.
 
 # Update ViReflow
 Using the `-u/--update` argument, the user can update ViReflow to the newest release version. If the user chooses to do this, the user does not need to provide any of the other arguments, e.g. the following:
