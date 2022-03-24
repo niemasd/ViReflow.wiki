@@ -67,6 +67,12 @@ The user can optionally measure the viral diversity of the sample.
 ### π Diversity Metric
 Using the `--optional_pi_metric` argument, the user can optionally compute the π statistic, which can be used as an unbiased metric (with respect to sequencing depth) of intra-host viral diversity ([Zhao & Illingworth, 2019](https://doi.org/10.1093/ve/vey041)).
 
+## *De Novo* Assembly
+While ViReflow is intended for reference-guided consensus sequence calling, the user can optionally perform *de novo* genome assembly.
+
+### SPAdes
+Using the `--optional_coronaspades`, `--optional_metaviralspades`, and/or `--optional_rnaviralspades` arguments, the user can optionally run SPAdes in coronaSPAdes ([Meleshko *et al*., 2021](https://doi.org/10.1093/bioinformatics/btab597)), metaviralSPAdes ([Antipov *et al*., 2020](https://doi.org/10.1093/bioinformatics/btaa490), and/or rnaviralSPAdes ([Meleshko *et al*., 2021](https://doi.org/10.1093/bioinformatics/btab597)) modes, respectively.
+
 # Update ViReflow
 Using the `-u/--update` argument, the user can update ViReflow to the newest release version. If the user chooses to do this, the user does not need to provide any of the other arguments, e.g. the following:
 
