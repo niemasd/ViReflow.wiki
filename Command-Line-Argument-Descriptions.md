@@ -31,6 +31,36 @@ Using the `-cl/--compression_level` argument, the user can optionally specify th
 ## Mapped Read Cap
 Using the `--mapped_read_cap` argument, the user can optionally specify the maximum number of successfully-mapped reads. The moment this number is hit, read mapping will abruptly terminate, and the remaining reads will not be mapped (nor passed on to the later steps of the pipeline). If this maximum number of successfully-mapped reads is lower than this cap, all reads will be used (i.e., this argument will do nothing). By default, no mapped read cap is used (i.e., all input reads are processed), but if a sequencing experiment yielded significantly higher depth than needed, providing a reasonable mapped read (e.g. 2 million) can *dramatically* lower runtime without significant differences in the resulting consensus sequence or variants.
 
+## Minimum Alternate Allele Frequency
+Using the `--min_alt_freq` argument, the user can optionally specify the minimum alternate allele frequency for consensus sequence calling. The default value is 0.5 (i.e., 50%).
+
+## Minimum Base Quality
+Using the `--min_base_qual` argument, the user can optionally specify the minimum read base quality for consensus sequence calling. The default value is 30.
+
+## Minimum Depth
+Using the `--min_depth` argument, the user can optionally specify the minimum depth for calling a base in the consensus sequence. Any sites with lower than this depth will have an `N` to represent an ambiguous base in the consensus sequence. The default value is 10.
+
+## Read Mapper
+Using the `--read_mapper` argument, the user can optionally specify the read mapper to use. We recommend the default choice of Minimap2 for the best balance of speed and accuracy.
+
+## Read Trimmer
+Using the `--read_trimmer` argument, the user can optionally specify the read trimmer to use. We recommend the default choice of iVar for accuracy.
+
+## Variant Caller
+Using the `--variant_caller` argument, the user can optionally specify the variant caller to use. We recommend the default choice of LoFreq for the best balance of speed and accuracy.
+
+# Optional Analyses
+All of the following arguments are allow the user to run optional analyses (at the expense of increased runtime, of course).
+
+## Lineage Assignment
+The user can optionally perform viral lineage assignment.
+
+### Pangolin
+Using the `--optional_pangolin` argument, the user can optionally run Pangolin to perform lineage assignment. This is only useful for SARS-CoV-2.
+
+### VirStrain
+Using the `--optional_virstrain` argument, the user can optionally run VirStrain to perform lineage assignment. The user must specify the viral database to use: `H1N1` (for H1N1), `HIV` (for HIV), and `SCOV2` (for SARS-CoV-2).
+
 # Update ViReflow
 Using the `-u/--update` argument, the user can update ViReflow to the newest release version. If the user chooses to do this, the user does not need to provide any of the other arguments, e.g. the following:
 
