@@ -28,6 +28,9 @@ Using the `-t/--threads` argument, the user can optionally specify the maximum n
 ## Compression Level
 Using the `-cl/--compression_level` argument, the user can optionally specify the compression level of the `gzip` command that will compress the output archive: as you increase from 1 to 9, compression gets better (i.e., compressed file size decreases), but runtime increases. Because this final compression step is quite fast in comparison to the rest of the pipeline, we generally recommend using the default value of 9 to get the best output compression without a noticeable increase in runtime.
 
+## Mapped Read Cap
+Using the `--mapped_read_cap` argument, the user can optionally specify the maximum number of successfully-mapped reads. The moment this number is hit, read mapping will abruptly terminate, and the remaining reads will not be mapped (nor passed on to the later steps of the pipeline). If this maximum number of successfully-mapped reads is lower than this cap, all reads will be used (i.e., this argument will do nothing). By default, no mapped read cap is used (i.e., all input reads are processed), but if a sequencing experiment yielded significantly higher depth than needed, providing a reasonable mapped read (e.g. 2 million) can *dramatically* lower runtime without significant differences in the resulting consensus sequence or variants.
+
 # Update ViReflow
 Using the `-u/--update` argument, the user can update ViReflow to the newest release version. If the user chooses to do this, the user does not need to provide any of the other arguments, e.g. the following:
 
